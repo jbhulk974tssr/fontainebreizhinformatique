@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="belette-bot.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Assistance & Conseil Informatique à Pleumeleuc et Rennes | Fontaine Breizh Informatique</title>
-<meta name="description" content="Assistance informatique de proximité et à domicile à Pleumeleuc, Bédée, Montfort-sur-Meu, Mordelles, Le Rheu, Pacé et Rennes. Diagnostic inclus, Linux, Wi-Fi, désinfection virus.">
+<meta name="description" content="Assistance informatique de proximité et à domicile à Pleumeleuc, Bédée, Montfort-sur-Meu, Mordelles, Le Rheu, Pacé et Rennes. Diagnostic inclus, PC, téléphone Android et Apple, Linux, Wi-Fi, désinfection virus.">
 <link rel="canonical" href="https://www.fontainebreizhinformatique.fr/">
 
 <meta property="og:title" content="Fontaine Breizh Informatique - Votre expert IT local & à domicile">
@@ -79,6 +79,10 @@
     {
       "@type": "Offer",
       "itemOffered": { "@type": "Service", "name": "Installation Linux (seconde vie PC)" }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": "Assistance téléphone Android et Apple à domicile" }
     }
   ],
   "aggregateRating": {
@@ -113,6 +117,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Le diagnostic est inclus. Les forfaits sont transparents : 49 € pour l'optimisation Wi-Fi/réseau, 65 € pour la désinfection de virus et adwares, et 79 € pour la réinstallation complète de l'OS. Pour les professionnels, devis sur mesure."
+      }
+    },
+{
+      "@type": "Question",
+      "name": "Vous aidez aussi pour les téléphones Android et Apple ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, à domicile : téléphone lent, bloqué ou qui chauffe, transfert vers un nouveau téléphone, SMS bizarre ou compte Google/Apple bloqué. Le prix est annoncé avant l'intervention, selon le cas. Pour un écran cassé ou une batterie fatiguée, sauvegarde des données puis devis ou réparateur spécialisé. Ne donnez jamais un code reçu par SMS."
       }
     },
     {
@@ -168,6 +180,97 @@
 #pages-services .service-thumb{display:block;width:calc(100% + 2px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px;background:#0f172a}
 #pages-services h3{display:flex;align-items:center;gap:.45em}#pages-services h3 .svc-icon{color:#22c55e;font-size:1.35em}
 #pages-services .price-badge{display:inline-block;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:4px 10px;font-weight:800;font-size:.9rem}
+
+/* ALIGNEMENT SERVICES + CARTE ZONE MOBILE 23/12 */
+#services h2,#services .sub,#pages-services h2,#pages-services .sub,#faq h2,#faq .sub{text-align:left}
+#services .cards,#pages-services .cards{align-items:stretch}
+#services .card,#pages-services .card{display:flex;flex-direction:column;text-align:left;height:100%}
+#services .card h3,#pages-services .card h3{text-align:left;line-height:1.3}
+#services .card>p,#pages-services .card>p{text-align:left}
+#services .card ul{width:100%;margin:.4rem 0 1rem;padding:0;list-style:none}
+#services .card ul li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(148,163,184,.22);text-align:left}
+#services .card ul li:last-child{border-bottom:0}
+#services .card .price{justify-self:end;text-align:right;white-space:nowrap}
+#services .card .note,#services .card .mascot{margin-top:auto;text-align:left}
+#services .season-card{height:auto}
+#pages-services .card h3{align-items:flex-start;min-height:2.6em;margin:.1rem 0 .65rem}
+#pages-services .card h3 .svc-icon{flex:0 0 auto;margin-top:.08em}
+#pages-services .card p{margin:.35rem 0}
+#pages-services .card p:last-child{margin-top:auto;padding-top:.85rem}
+#pages-services .service-thumb{width:100%}
+.zone{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:flex-start;margin:1rem 0}
+.zone-map{margin:1.1rem 0 1.5rem;padding:1rem;background:#0f172a;border:1px solid #1f4d2e;border-radius:20px;text-align:left}
+.zone-map figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;margin-top:.75rem;color:#cbd5e1;font-size:.95rem}
+.zone-map figcaption strong{color:#fff}
+.zone-map svg{display:block;width:100%;height:auto;border-radius:14px;background:#0b1220}
+.zone-map .town{fill:#e5e7eb;font:700 19px Inter,system-ui,sans-serif}
+.zone-map .small{fill:#94a3b8;font:600 15px Inter,system-ui,sans-serif}
+.zone-map .center-label{fill:#052e16;font:800 20px Inter,system-ui,sans-serif}
+@media(max-width:760px){
+ #services .cards,#pages-services .cards{grid-template-columns:1fr!important}
+ #pages-services .card h3{min-height:0}
+ .zone-map{padding:.7rem;border-radius:16px}
+ .zone-map figcaption{flex-direction:column}
+}
+@media(min-width:761px) and (max-width:1080px){#pages-services .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* ASSISTANCE TELEPHONE + CARTE INTERVENTION ALIGNEE 23/12 */
+#services .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+#services .card{box-sizing:border-box;min-width:0}
+#services .season-card{grid-column:1/-1}
+#services .card:not(.season-card) h3{min-height:2.6em;margin-top:0}
+#services .card:not(.season-card)>p:first-of-type{min-height:4.65em}
+#services .card ul{margin-top:.2rem}
+#services .card ul li{min-height:2.75em;box-sizing:border-box}
+#services .card .price{max-width:11.5em;line-height:1.25}
+#services .phone-card{border-color:rgba(34,197,94,.55)}
+#faq .zone,#faq .zone-map,#faq details{box-sizing:border-box;width:100%;max-width:none;margin-left:0;margin-right:0}
+#faq details,#faq summary,#faq details p{text-align:left}
+.zone-map figcaption{align-items:baseline}
+@media(max-width:760px){
+ #services .cards{grid-template-columns:1fr!important}
+ #services .card:not(.season-card) h3,#services .card:not(.season-card)>p:first-of-type{min-height:0}
+ #services .card ul li{gap:.75rem}
+ #services .card .price{max-width:9.5em}
+}
+
+/* ICONES + ECRITURES ALIGNEES 23/12 : colonne icone fixe partout */
+.icon-title{display:grid!important;grid-template-columns:1.55em minmax(0,1fr);align-items:start;column-gap:.45em;text-align:left}
+.icon-title .icon-emoji{display:block;width:1.55em;text-align:center;line-height:1.3}
+.icon-title .icon-text{display:block;min-width:0}
+#services .card:not(.season-card) h3.icon-title{min-height:2.6em}
+.season-chips li{display:grid;grid-template-columns:1.25em minmax(0,1fr);align-items:start;column-gap:.35em}
+.season-chips .chip-check{width:1.25em;text-align:center}
+.season-actions a .icon-emoji{width:1.35em;text-align:center;flex:0 0 auto}
+#services .card .note.icon-note{display:grid;grid-template-columns:1.45em minmax(0,1fr);column-gap:.45em;align-items:start;text-align:left}
+#services .card .note.icon-note>i{width:1.45em;text-align:center;margin-top:.18em}
+#services .card .note.icon-note .note-text{display:block;min-width:0}
+.fas,.fab{display:inline-block;width:1.3em;text-align:center;flex:0 0 auto}
+.btn,.soc-pill,.lab-link,.link-btn,.lab-btn,.quote-badge,.season-actions a{display:inline-flex;align-items:center;gap:.45em}
+.btn .fas,.btn .fab,.soc-pill .fab,.lab-link .fas{width:1.3em}
+.tssr{display:flex;align-items:flex-start;gap:.45em;text-align:left}
+.tssr>i{margin-top:.22em}
+.tssr .tssr-text{min-width:0}
+.review strong{display:flex;align-items:flex-start;gap:.45em;text-align:left}
+.review strong>i{margin-top:.18em}
+.contact-list li{display:grid;grid-template-columns:1.45em minmax(0,1fr);column-gap:.5em;align-items:start;text-align:left;overflow-wrap:anywhere}
+.contact-list li>i{margin-top:.22em}
+.social-contact a{display:flex;align-items:center;gap:.65em;text-align:left}
+.social-contact a>i{width:1.45em;font-size:1.25em}
+#lab h3{display:flex;align-items:flex-start;gap:.45em;text-align:left}
+#lab h3>i{margin-top:.18em}
+#pages-services .card h3{display:grid;grid-template-columns:1.55em minmax(0,1fr);column-gap:.5em;align-items:start}
+#pages-services .card h3 .svc-icon{width:1.35em;height:1.35em;justify-self:center;margin-top:.02em}
+#services .mascot{display:flex;align-items:center;gap:.75em;text-align:left}
+.social-icons-footer a{display:inline-flex;align-items:center;justify-content:center}
+.social-icons-footer a .fab{width:auto}
+.mobile-bar a,.sticky a{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+#fbi-bot-choices button{padding-left:calc(14px + 1.75em);text-indent:-1.75em}
+#fbi-bot-body li{padding-left:1.35em;text-indent:-1.35em}
+@media(max-width:760px){
+ #services .card:not(.season-card) h3.icon-title{min-height:0}
+ .icon-title{grid-template-columns:1.45em minmax(0,1fr)}
+}
 </style>
 <div class="season-banner">🎄 Joyeux Noël ! Horaires des fêtes : 24 et 26 décembre 9 h–12 h, fermé les 25, 31 décembre et 1er janvier. Transfert et mise en route dès le samedi 26 au matin.</div>
 
@@ -202,7 +305,7 @@
       <img class="hero-logo" src="logo.jpg" alt="Logo Fontaine Breizh Informatique Complet" fetchpriority="high" decoding="async">
     </div>
     <div>
-      <p class="tssr"><i class="fas fa-award"></i> Titre professionnel <b>TSSR</b> · Expert Systèmes & Réseaux</p>
+      <p class="tssr"><i class="fas fa-award" aria-hidden="true"></i><span class="tssr-text">Titre professionnel <b>TSSR</b> · Expert Systèmes &amp; Réseaux</span></p>
       <h1>L'assistance informatique et le conseil tech pensés pour votre <span>sérénité</span> 🎄</h1>
       <p class="lead">PC offert à Noël ? Mise en route dès le samedi 26 au matin. PC lent, Wi-Fi capricieux, virus ou passage à Linux : diagnostic inclus et <strong>déplacement à domicile</strong> (15 km autour de Pleumeleuc).</p>
       <div class="cta">
@@ -241,25 +344,25 @@
 <!-- PRESTATIONS & TARIFS -->
 <section id="services">
   <div class="wrap">
-    <h2>Mes domaines d'expertise & Tarifs</h2>
-    <p class="sub">Approche 100 % conseil et service : on répare et optimise ce que vous possédez déjà.</p>
+    <h2>Assistance &amp; tarifs</h2>
+    <p class="sub">PC, téléphone, Wi-Fi et logiciels libres : on répare et optimise ce que vous possédez déjà, avec des prix annoncés avant.</p>
     <div class="cards">
       <article class="card season-card">
-        <h3>🎄 PC offert à Noël ? Mise en route dès le samedi 26</h3>
+        <h3 class="icon-title"><span class="icon-emoji" aria-hidden="true">🎄</span><span class="icon-text">PC offert à Noël ? Mise en route dès le samedi 26</span></h3>
         <p>Jean-Baptiste vient chez vous et laisse le nouveau PC prêt à l'emploi, sans prise de tête pour la famille.</p>
         <ul class="season-chips" aria-label="Ce qui est fait pendant la mise en route">
-          <li>✓ Transfert des fichiers</li>
-          <li>✓ Comptes et contrôle parental</li>
-          <li>✓ Mises à jour et sauvegarde</li>
+          <li><span class="chip-check" aria-hidden="true">✓</span><span>Transfert des fichiers</span></li>
+          <li><span class="chip-check" aria-hidden="true">✓</span><span>Comptes et contrôle parental</span></li>
+          <li><span class="chip-check" aria-hidden="true">✓</span><span>Mises à jour et sauvegarde</span></li>
         </ul>
         <div class="season-actions">
-          <a class="call" href="tel:+33651854152">📞 Appeler le 06 51 85 41 52</a>
+          <a class="call" href="tel:+33651854152"><span class="icon-emoji" aria-hidden="true">📞</span><span>Appeler le 06 51 85 41 52</span></a>
           <a class="wa" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20on%20m%27a%20offert%20un%20PC%20%C3%A0%20No%C3%ABl%2C%20je%20voudrais%20une%20mise%20en%20route%20%C3%A0%20domicile." target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
         </div>
       </article>
 
       <article class="card">
-        <h3>🏠 Particuliers (À domicile)</h3>
+        <h3 class="icon-title"><span class="icon-emoji" aria-hidden="true">🏠</span><span class="icon-text">Particuliers (À domicile)</span></h3>
         <p>Intervention rapide, pédagogue et efficace directement chez vous pour résoudre tous vos soucis numériques.</p>
         <ul>
           <li><span>Diagnostic</span> <span class="price">Inclus</span></li>
@@ -267,11 +370,24 @@
           <li><span>Désinfection (virus, adwares)</span> <span class="price">65 €</span></li>
           <li><span>Réinstallation complète OS</span> <span class="price">79 €</span></li>
         </ul>
-        <p class="note"><i class="fas fa-map-marker-alt" style="color:var(--g)"></i> Déplacement offert dans un rayon de 15 km autour de Pleumeleuc.<br><small>TVA non applicable, art. 293 B du CGI.</small></p>
+        <p class="note icon-note"><i class="fas fa-map-marker-alt" style="color:var(--g)"></i><span class="note-text">Déplacement offert dans un rayon de 15 km autour de Pleumeleuc.<br><small>TVA non applicable, art. 293 B du CGI.</small></span></p>
+      </article>
+
+
+      <article class="card phone-card">
+        <h3 class="icon-title"><span class="icon-emoji" aria-hidden="true">📱</span><span class="icon-text">Assistance téléphone Android &amp; Apple</span></h3>
+        <p>Votre téléphone rame, bloque, chauffe ou vous changez d'appareil ? Je vous aide à domicile, sans jargon.</p>
+        <ul>
+          <li><span>Lent, bloqué ou qui chauffe</span> <span class="price">Prix annoncé avant</span></li>
+          <li><span>Nouveau téléphone et transfert</span> <span class="price">Prix annoncé avant</span></li>
+          <li><span>SMS bizarre, compte bloqué</span> <span class="price">Sécurité d'abord</span></li>
+          <li><span>Écran cassé, batterie fatiguée</span> <span class="price">Devis / spécialiste</span></li>
+        </ul>
+        <p class="note icon-note"><i class="fas fa-shield-halved" style="color:var(--g)"></i><span class="note-text">Aucun code à donner : on sécurise ensemble, calmement.<br><small>Déplacement offert à moins de 15 km · TVA non applicable, art. 293 B du CGI.</small></span></p>
       </article>
 
       <article class="card">
-        <h3>🏢 Entreprises & Professionnels</h3>
+        <h3 class="icon-title"><span class="icon-emoji" aria-hidden="true">🏢</span><span class="icon-text">Entreprises & Professionnels</span></h3>
         <p>Simplifiez votre infrastructure informatique et déléguez votre communication pour vous consacrer à votre cœur de métier.</p>
         <ul>
           <li><span><strong>Conseil & Stratégie IT</strong> : audit, choix des outils</span></li>
@@ -282,7 +398,7 @@
       </article>
 
       <article class="card">
-        <h3>🐧 Sauvetage & Open Source</h3>
+        <h3 class="icon-title"><span class="icon-emoji" aria-hidden="true">🐧</span><span class="icon-text">Sauvetage & Open Source</span></h3>
         <p>Ne jetez plus votre ancien PC : Linux Mint ou Zorin OS lui redonnent une seconde jeunesse rapide, sécurisée et gratuite.</p>
         <ul>
           <li><span>Déploiement système Linux clé en main</span></li>
@@ -377,6 +493,27 @@
       <span>Saint-Gilles</span>
       <span>Bassin rennais</span>
     </div>
+<figure class="zone-map" aria-labelledby="zone-map-title">
+<svg viewBox="0 0 640 430" role="img" aria-labelledby="zone-map-title zone-map-desc" preserveAspectRatio="xMidYMid meet">
+<title id="zone-map-title">Carte de la zone d’intervention autour de Pleumeleuc</title>
+<desc id="zone-map-desc">Schéma indicatif : Pleumeleuc au centre, déplacement offert dans un rayon de 15 kilomètres, avec Bédée, Montfort-sur-Meu, Mordelles, Le Rheu, Pacé, Saint-Gilles et Rennes.</desc>
+<defs><radialGradient id="zoneGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#14532d" stop-opacity=".85"/><stop offset="72%" stop-color="#14532d" stop-opacity=".34"/><stop offset="100%" stop-color="#14532d" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="430" rx="14" fill="#0b1220"/>
+<circle cx="315" cy="215" r="168" fill="url(#zoneGlow)"/>
+<circle cx="315" cy="215" r="150" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="9 8"/>
+<g stroke="#334155" stroke-width="7" stroke-linecap="round"><path d="M70 390 C190 300 250 255 315 215 C390 170 500 190 640 245"/><path d="M105 45 C175 120 245 170 315 215 C385 260 445 330 490 430"/><path d="M0 150 C150 165 235 190 315 215 C420 248 535 235 640 190"/></g>
+<g stroke="#64748b" stroke-width="2" stroke-dasharray="8 9"><path d="M70 390 C190 300 250 255 315 215 C390 170 500 190 640 245"/><path d="M105 45 C175 120 245 170 315 215 C385 260 445 330 490 430"/></g>
+<g fill="#22c55e"><circle cx="205" cy="150" r="8"/><circle cx="105" cy="92" r="8"/><circle cx="355" cy="350" r="8"/><circle cx="468" cy="302" r="8"/><circle cx="535" cy="172" r="8"/><circle cx="452" cy="112" r="8"/></g>
+<g class="town"><text x="105" y="72" text-anchor="middle">Montfort-sur-Meu</text><text x="205" y="130" text-anchor="middle">Bédée</text><text x="452" y="92" text-anchor="middle">Saint-Gilles</text><text x="535" y="152" text-anchor="middle">Pacé</text><text x="468" y="332" text-anchor="middle">Le Rheu</text><text x="355" y="382" text-anchor="middle">Mordelles</text></g>
+<circle cx="315" cy="215" r="17" fill="#facc15" stroke="#fff" stroke-width="4"/>
+<rect x="222" y="242" width="186" height="38" rx="19" fill="#facc15"/>
+<text class="center-label" x="315" y="267" text-anchor="middle">📍 Pleumeleuc</text>
+<text class="small" x="315" y="48" text-anchor="middle">Rayon indicatif : 15 km — déplacement offert</text>
+<text class="town" x="596" y="232" text-anchor="middle">Rennes →</text>
+</svg>
+<figcaption><strong>Carte d’intervention à domicile</strong><span>Pleumeleuc, Bédée et alentours · schéma indicatif, pas à l’échelle</span></figcaption>
+</figure>
+
     <details>
       <summary>Comment s'organise l'intervention à domicile ?</summary>
       <p>Vous me contactez par WhatsApp ou téléphone pour m'exposer votre problème. Nous convenons d'un rendez-vous à votre domicile. Le déplacement est offert dans un rayon de 15 km autour de Pleumeleuc.</p>
@@ -384,6 +521,11 @@
     <details>
       <summary>Quels sont les tarifs des prestations ?</summary>
       <p>Le diagnostic est inclus. Les forfaits sont transparents : 49 € pour l'optimisation Wi-Fi/réseau, 65 € pour la désinfection de virus et adwares, et 79 € pour la réinstallation complète de l'OS. Pour les professionnels, devis sur mesure.</p>
+    </details>
+
+    <details>
+      <summary>Vous aidez aussi pour les téléphones Android et Apple ?</summary>
+      <p>Oui, à domicile : téléphone lent, bloqué ou qui chauffe, transfert vers un nouveau téléphone, SMS bizarre ou compte Google/Apple bloqué. Le prix est annoncé avant l'intervention, selon le cas. Pour un écran cassé ou une batterie fatiguée, je vous aide à sauvegarder vos données puis je vous oriente honnêtement vers un devis ou un réparateur spécialisé. Ne donnez jamais un code reçu par SMS.</p>
     </details>
     <details>
       <summary>Vendez-vous du matériel informatique ?</summary>
@@ -411,6 +553,7 @@
             <option>PC lent ou en panne (à domicile)</option>
             <option>Publicités / Virus / Pirate de navigateur</option>
             <option>Wi-Fi ou problème réseau</option>
+            <option>Assistance téléphone Android / Apple</option>
             <option>Passage à Linux (seconde vie PC)</option>
             <option>Conseil IT Pro / Community Management</option>
             <option>Autre demande</option>
@@ -454,7 +597,7 @@
 <!-- LABO GEEK -->
 <section id="lab" class="lab alt">
   <div class="wrap">
-    <h2>🧪 Le Labo Geek</h2>
+    <h2 class="icon-title"><span class="icon-emoji" aria-hidden="true">🧪</span><span class="icon-text">Le Labo Geek</span></h2>
     <p class="sub">Le bonus geek de Jean-Baptiste, après l'essentiel : tout s'exécute en local dans votre navigateur, aucune donnée n'est collectée.</p>
     <div class="lab-grid">
       <div class="lab-box">
