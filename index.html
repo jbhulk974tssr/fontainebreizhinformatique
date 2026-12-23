@@ -484,26 +484,48 @@
   <a class="w" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20j'ai%20besoin%20de%20vos%20services%20informatiques%20à%20domicile." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> <span>WhatsApp</span></a>
 </div>
 
-<!-- BOT BELETTE : assistant scripté local, aucune donnée collectée -->
+<!-- BOT BELETTE v2 : animée + base d'aide classique, assistant scripté local, aucune donnée collectée -->
 <style>
-#fbi-bot-launcher{position:fixed;left:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:10px;border:2px solid #22c55e;border-radius:999px;background:#052e16;color:#fff;padding:7px 16px 7px 7px;font:700 15px system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);cursor:pointer}
-#fbi-bot-launcher img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-#fbi-bot-launcher:focus-visible,#fbi-bot-panel button:focus-visible,#fbi-bot-panel a:focus-visible{outline:3px solid #facc15;outline-offset:2px}
-#fbi-bot-panel{position:fixed;left:16px;bottom:82px;z-index:9999;width:min(380px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 110px));overflow:auto;box-sizing:border-box;background:#111827;color:#fff;border:2px solid #22c55e;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:system-ui,sans-serif}
+@keyframes fbiBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes fbiWiggle{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}98%{transform:rotate(-2deg)}}
+@keyframes fbiPop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fbiIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fbiDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+@keyframes fbiHappy{0%{transform:scale(1)}35%{transform:scale(1.12) rotate(-5deg)}70%{transform:scale(1.05) rotate(4deg)}100%{transform:scale(1)}}
+#fbi-bot-launcher{position:fixed;left:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:10px;border:2px solid #22c55e;border-radius:999px;background:#052e16;color:#fff;padding:7px 16px 7px 7px;font:700 15px system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);cursor:pointer;animation:fbiWiggle 6s ease-in-out infinite}
+#fbi-bot-launcher img{width:46px;height:46px;border-radius:50%;object-fit:cover;animation:fbiBob 2.6s ease-in-out infinite}
+#fbi-bot-launcher:focus-visible,#fbi-bot-panel button:focus-visible,#fbi-bot-panel a:focus-visible,#fbi-bot-search:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+#fbi-bot-panel{position:fixed;left:16px;bottom:82px;z-index:9999;width:min(390px,calc(100vw - 32px));max-height:min(680px,calc(100dvh - 110px));overflow:auto;box-sizing:border-box;background:#111827;color:#fff;border:2px solid #22c55e;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:system-ui,sans-serif}
 #fbi-bot-panel[hidden]{display:none}
+#fbi-bot-panel.open{animation:fbiPop .32s ease-out}
 .fbi-bot-head{display:flex;align-items:center;gap:12px;padding-right:38px}
-.fbi-bot-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #22c55e}
+.fbi-bot-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #22c55e;animation:fbiBob 2.6s ease-in-out infinite}
+.fbi-bot-head img.happy{animation:fbiHappy .55s ease-out}
 .fbi-bot-head h2{font-size:23px;line-height:1.15;margin:0;color:#fff}
 .fbi-bot-head p{margin:3px 0 0;color:#86efac;font-style:italic}
 #fbi-bot-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:#1f2937;color:#fff;font-size:22px;cursor:pointer}
-#fbi-bot-msg{background:#14532d;border-radius:16px;padding:14px;margin:16px 0;font-size:16px;line-height:1.45}
+#fbi-bot-step{color:#86efac;font-size:12px;font-weight:700;margin:12px 0 0;text-transform:uppercase;letter-spacing:.04em}
+#fbi-bot-msg{background:#14532d;border-radius:16px;padding:14px;margin:8px 0 12px;font-size:16px;line-height:1.45}
+#fbi-bot-msg .dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#86efac;margin-right:4px;animation:fbiDot 1s infinite}
+#fbi-bot-msg .dots span:nth-child(2){animation-delay:.15s}#fbi-bot-msg .dots span:nth-child(3){animation-delay:.3s}
+#fbi-bot-msg ol{margin:8px 0 0;padding-left:20px}#fbi-bot-msg li{margin:5px 0}
+#fbi-bot-search{width:100%;box-sizing:border-box;border:1px solid #374151;border-radius:13px;background:#0b1220;color:#fff;padding:12px 14px;font:600 15px system-ui,sans-serif;margin-bottom:10px}
 #fbi-bot-choices{display:grid;gap:9px}
-#fbi-bot-choices button{font:700 15px system-ui,sans-serif;text-align:left;border:1px solid #374151;border-radius:13px;background:#1f2937;color:#fff;padding:12px 14px;cursor:pointer}
-#fbi-bot-choices button:hover{background:#166534}
-.fbi-bot-action{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:13px;padding:13px 14px;margin-top:10px;background:#22c55e;color:#052e16}
+#fbi-bot-choices button{font:700 15px system-ui,sans-serif;text-align:left;border:1px solid #374151;border-radius:13px;background:#1f2937;color:#fff;padding:12px 14px;cursor:pointer;animation:fbiIn .3s ease-out both}
+#fbi-bot-choices button:hover{background:#166534;transform:translateX(2px)}
+.fbi-bot-action{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:13px;padding:13px 14px;margin-top:10px;background:#22c55e;color:#052e16;animation:fbiIn .3s ease-out both}
 .fbi-bot-action.call{background:#facc15;color:#422006}
 .fbi-bot-note{color:#cbd5e1;font-size:12.5px;line-height:1.45;margin:14px 0 0}
-@media(max-width:560px){#fbi-bot-launcher{left:10px;bottom:10px;font-size:14px}#fbi-bot-panel{left:10px;bottom:76px;width:calc(100vw - 20px)}}
+/* Mobile : empiler, jamais superposer — barre Appeler/WhatsApp en bas pleine largeur, lanceur belette juste au-dessus, panneau au-dessus du lanceur */
+@media(max-width:560px){
+body{padding-bottom:calc(138px + env(safe-area-inset-bottom))}
+.float{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:8px}
+.float a{flex:1 1 0;justify-content:center;box-sizing:border-box;min-height:50px;padding:13px 8px;white-space:nowrap}
+#fbi-bot-launcher{left:10px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px);box-sizing:border-box;padding:5px 14px 5px 5px;font-size:14px;white-space:nowrap}
+#fbi-bot-launcher img{width:40px;height:40px;flex:0 0 auto}
+#fbi-bot-panel{left:10px;right:10px;width:auto;bottom:calc(134px + env(safe-area-inset-bottom));max-height:calc(100dvh - 148px - env(safe-area-inset-bottom));padding:16px}
+}
+@media(prefers-reduced-motion:reduce){#fbi-bot-launcher,#fbi-bot-launcher img,.fbi-bot-head img,#fbi-bot-panel.open,#fbi-bot-choices button,.fbi-bot-action,#fbi-bot-msg .dots span{animation:none!important}}
 </style>
 <button id="fbi-bot-launcher" type="button" aria-controls="fbi-bot-panel" aria-expanded="false">
   <img src="belette-bot.jpg" alt="" width="46" height="46">
@@ -512,63 +534,75 @@
 <section id="fbi-bot-panel" role="dialog" aria-modal="false" aria-labelledby="fbi-bot-title" hidden>
   <button id="fbi-bot-close" type="button" aria-label="Fermer l'assistant belette">×</button>
   <div class="fbi-bot-head">
-    <img src="belette-bot.jpg" alt="La belette de Fontaine Breizh Informatique" width="64" height="64">
+    <img id="fbi-bot-face" src="belette-bot.jpg" alt="La belette de Fontaine Breizh Informatique" width="64" height="64">
     <div><h2 id="fbi-bot-title">C'est quoi ton bug ?</h2><p>La belette de Jean-Baptiste</p></div>
   </div>
-  <div id="fbi-bot-msg" aria-live="polite">Salut, moi c'est la belette de Jean-Baptiste. Ton souci concerne quoi ?</div>
+  <p id="fbi-bot-step">Étape 1 sur 2 — choisis ton souci</p>
+  <div id="fbi-bot-msg" aria-live="polite"></div>
+  <input id="fbi-bot-search" type="search" placeholder="🔎 Chercher : imprimante, virus, photos…" aria-label="Chercher dans l'aide">
   <div id="fbi-bot-choices"></div>
   <div id="fbi-bot-actions"></div>
   <p class="fbi-bot-note">Assistant automatique, pas Jean-Baptiste en direct. Aucune donnée collectée, aucun cookie. Ne donne jamais mot de passe, code bancaire ou accès à distance ici.</p>
 </section>
 <script>
 (function(){
-  var launcher=document.getElementById('fbi-bot-launcher');
-  var panel=document.getElementById('fbi-bot-panel');
-  var close=document.getElementById('fbi-bot-close');
-  var msg=document.getElementById('fbi-bot-msg');
-  var choices=document.getElementById('fbi-bot-choices');
-  var actions=document.getElementById('fbi-bot-actions');
-  var greeting="Salut, moi c'est la belette de Jean-Baptiste. Ton souci concerne quoi ?";
-  var data=[
-    ["PC lent","On regarde d'abord ce qui rame : démarrage, disque plein, mises à jour ou programme gourmand. Jean-Baptiste peut faire le bilan à domicile."],
-    ["Wi-Fi / Internet","Wi-Fi absent d'une pièce, coupures ou box capricieuse : on vérifie le signal et les réglages avant de changer du matériel."],
-    ["Virus ou fenêtre bizarre","Fenêtre qui demande de payer ou d'appeler un numéro inconnu ? Ne paie rien, ne clique pas. Éteins, puis appelle Jean-Baptiste."],
-    ["Nouveau PC / transfert","Transfert de fichiers, comptes, photos, imprimante et contrôle parental : Jean-Baptiste met le nouveau PC en route chez toi."],
-    ["Tarifs et zone","Pleumeleuc, Bédée et alentours, déplacement offert à moins de 15 km. Diagnostic inclus, prix annoncé avant intervention."]
-  ];
-  function showChoices(){
-    msg.textContent=greeting;
-    actions.innerHTML='';
-    choices.innerHTML='';
-    data.forEach(function(item){
-      var button=document.createElement('button');
-      button.type='button';
-      button.textContent=item[0];
-      button.addEventListener('click',function(){answer(item[1]);});
-      choices.appendChild(button);
+  var DB=[{"id": "lent", "label": "🐢 PC lent", "kw": "lent rame démarrage demarrage disque plein bloque gelé gele", "cases": [{"label": "Il met longtemps à démarrer", "kw": "démarrage demarrage allumer lent", "steps": ["Laisse-le finir ses mises à jour, branché, sans forcer l'arrêt.", "Redémarre-le une fois proprement (pas juste fermer l'écran).", "Si ça dure plus de quelques minutes à chaque fois, note depuis quand."], "call": "Bilan PC lent à domicile : 49 €, prix annoncé avant intervention."}, {"label": "Il rame quand je navigue", "kw": "internet navigateur chrome edge onglets rame", "steps": ["Ferme les onglets que tu n'utilises pas.", "Redémarre le navigateur, puis le PC si besoin.", "Évite les « nettoyeurs miracles » gratuits, ils aggravent souvent."], "call": "Jean-Baptiste vérifie navigateur, extensions et programmes gourmands chez toi."}, {"label": "Disque plein / plus de place", "kw": "disque plein place stockage photos", "steps": ["Vide la corbeille.", "Ne supprime pas de dossiers au hasard dans Windows.", "Garde tes photos : on trie ensemble avant tout effacement."], "call": "Tri et sauvegarde à domicile, sans perdre tes souvenirs."}]}, {"id": "wifi", "label": "📶 Wi-Fi / Internet", "kw": "wifi internet box connexion coupure réseau reseau", "cases": [{"label": "Pas de Wi-Fi dans une pièce", "kw": "pièce piece chambre étage etage signal faible", "steps": ["Teste près de la box : si ça marche là, c'est la portée.", "Éloigne la box du sol et des gros meubles si tu peux.", "Note les pièces concernées pour le diagnostic."], "call": "Wi-Fi à domicile : 49 €, on vérifie signal et réglages avant tout achat."}, {"label": "Coupures ou box qui clignote", "kw": "coupure box clignote déconnexion deconnexion", "steps": ["Redémarre la box une fois, attends 5 minutes.", "Vérifie les câbles bien enfoncés.", "Note l'heure des coupures, ça aide beaucoup."], "call": "Si ça recommence, Jean-Baptiste cherche si ça vient de la box, du Wi-Fi ou du PC."}, {"label": "Internet lent partout", "kw": "lent débit debit fibre vitesse", "steps": ["Teste avec un seul appareil, près de la box.", "Arrête les gros téléchargements pendant le test.", "Note ton offre et le résultat du test de débit de ton opérateur."], "call": "On compare le réel à ton offre et on corrige ce qui dépend de la maison."}]}, {"id": "virus", "label": "🦠 Virus / fenêtre bizarre", "kw": "virus fenêtre fenetre arnaque payer bloqué bloque sécurité securite", "cases": [{"label": "Fenêtre qui demande de payer / d'appeler", "kw": "payer appeler numéro numero microsoft arnaque", "steps": ["Ne paie rien, n'appelle pas le numéro affiché.", "Ne clique pas dans la fenêtre, même sur « fermer ».", "Éteins le PC et appelle Jean-Baptiste."], "call": "Désinfection à domicile : 65 €, prix annoncé avant intervention."}, {"label": "Pubs partout / navigateur changé", "kw": "pub publicité publicite page accueil navigateur", "steps": ["Ne télécharge aucun « antivirus gratuit » proposé par une pub.", "Note ce qui a changé : page d'accueil, moteur de recherche…", "Évite la banque et les achats tant que ce n'est pas nettoyé."], "call": "Nettoyage et protection vérifiée chez toi."}, {"label": "Je crois avoir cliqué sur un lien douteux", "kw": "cliqué clique lien mail sms douteux", "steps": ["Ne donne aucun code reçu par SMS ou mail.", "Si tu as donné un mot de passe, change-le depuis un autre appareil.", "Préviens ta banque si tu as donné des infos bancaires."], "call": "Jean-Baptiste vérifie le PC et t'aide à sécuriser tes comptes."}]}, {"id": "imprimante", "label": "🖨️ Imprimante", "kw": "imprimante imprimer scanner impression", "cases": [{"label": "Elle n'imprime plus", "kw": "imprime plus erreur file attente", "steps": ["Vérifie papier, encre et voyant d'erreur.", "Éteins-la 30 secondes, rallume-la.", "Redémarre le PC si la file d'attente est bloquée."], "call": "Installation et dépannage imprimante à domicile."}, {"label": "Nouvelle imprimante à installer", "kw": "nouvelle installer wifi imprimante", "steps": ["Garde le carton et les codes Wi-Fi à portée.", "Ne télécharge pas de pilote sur un site inconnu.", "Branche-la près de la box pour l'installation."], "call": "Jean-Baptiste l'installe en Wi-Fi sur tous tes appareils."}]}, {"id": "photos", "label": "🖼️ Photos / fichiers", "kw": "photos fichiers disparus sauvegarde récupérer recuperer documents", "cases": [{"label": "Mes photos ont disparu", "kw": "photos disparu introuvable corbeille", "steps": ["Regarde dans la corbeille, sans la vider.", "Ne copie rien de gros sur le disque en attendant.", "Note où elles étaient : PC, téléphone, clé USB…"], "call": "On cherche ensemble, calmement, avant que ça s'écrase."}, {"label": "Sauvegarder mes souvenirs", "kw": "sauvegarde backup disque externe cloud", "steps": ["Un disque externe ou un cloud, l'important c'est une copie ailleurs.", "Teste que la copie s'ouvre vraiment.", "Refais-la régulièrement, pas une fois par an."], "call": "Mise en place d'une sauvegarde simple à domicile."}]}, {"id": "nouveau", "label": "🎁 Nouveau PC / transfert", "kw": "nouveau pc transfert migration mise en route offert noël noel", "cases": [{"label": "Transférer l'ancien vers le nouveau", "kw": "transfert ancien nouveau fichiers comptes", "steps": ["Garde l'ancien PC et ses câbles, ne le réinitialise pas.", "Prépare tes mots de passe importants (sans les donner ici).", "Liste ce qui compte : photos, mails, imprimante, favoris."], "call": "Transfert et mise en route chez toi, à ton rythme."}, {"label": "Premier démarrage / comptes", "kw": "démarrage demarrage compte microsoft contrôle parental", "steps": ["Branche le PC et laisse les mises à jour se faire.", "Crée les comptes de chacun, surtout pour les enfants.", "Active la protection avant de naviguer partout."], "call": "Jean-Baptiste met le nouveau PC en route proprement."}]}, {"id": "compte", "label": "🔑 Mot de passe / compte", "kw": "mot de passe compte bloqué bloque mail messagerie", "cases": [{"label": "Mot de passe oublié", "kw": "oublié oublie mot de passe session", "steps": ["Essaie « mot de passe oublié » sur le site officiel du service.", "Ne paie aucun site qui promet de le retrouver.", "Ne donne jamais ton mot de passe ici ni par téléphone à un inconnu."], "call": "Jean-Baptiste t'accompagne pour récupérer l'accès en sécurité."}, {"label": "Boîte mail qui ne marche plus", "kw": "mail messagerie outlook gmail envoi réception reception", "steps": ["Teste l'envoi vers toi-même.", "Vérifie que la boîte n'est pas pleine.", "Note le message d'erreur exact, en photo si besoin."], "call": "Réglage mail à domicile, sur PC et téléphone."}]}, {"id": "tarifs", "label": "💶 Tarifs et zone", "kw": "tarif prix zone déplacement deplacement pleumeleuc bédée bedee rendez-vous", "cases": [{"label": "Combien ça coûte ?", "kw": "prix tarif combien coût cout", "steps": ["PC lent / Wi-Fi : 49 €. Désinfection : 65 €. Réinstallation Windows : 79 €.", "Diagnostic inclus, prix annoncé avant intervention.", "Déplacement offert à moins de 15 km."], "call": "Un doute sur ton cas ? Appelle, on te dit franchement."}, {"label": "Tu te déplaces où ?", "kw": "zone pleumeleuc bédée bedee montfort mordelles rheu rennes", "steps": ["Pleumeleuc, Bédée et alentours : Montfort-sur-Meu, Mordelles, Le Rheu, Rennes.", "À domicile ou en entreprise, sur rendez-vous.", "Déplacement offert à moins de 15 km."], "call": "Appelle Jean-Baptiste pour un créneau."}]}];
+  var launcher=document.getElementById('fbi-bot-launcher'),panel=document.getElementById('fbi-bot-panel'),
+      close=document.getElementById('fbi-bot-close'),msg=document.getElementById('fbi-bot-msg'),
+      choices=document.getElementById('fbi-bot-choices'),actions=document.getElementById('fbi-bot-actions'),
+      search=document.getElementById('fbi-bot-search'),step=document.getElementById('fbi-bot-step'),
+      face=document.getElementById('fbi-bot-face');
+  var greeting="Salut, moi c'est la belette de Jean-Baptiste ! Choisis ton souci, ou cherche un mot-clé. Je te donne les premiers réflexes, sans rien casser.";
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function happy(){face.classList.remove('happy');void face.offsetWidth;face.classList.add('happy');}
+  function btn(label,fn,i){var b=document.createElement('button');b.type='button';b.textContent=label;
+    b.style.animationDelay=((i||0)*45)+'ms';b.addEventListener('click',fn);choices.appendChild(b);return b;}
+  function typing(done){msg.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+    choices.innerHTML='';actions.innerHTML='';setTimeout(done,420);}
+  function home(){
+    step.textContent='Étape 1 sur 2 — choisis ton souci';search.hidden=false;search.value='';
+    msg.textContent=greeting;actions.innerHTML='';choices.innerHTML='';
+    DB.forEach(function(cat,i){btn(cat.label,function(){showCases(cat);},i);});
+  }
+  function showCases(cat){
+    happy();typing(function(){
+      step.textContent='Étape 2 sur 2 — précise ton cas';search.hidden=true;
+      msg.textContent=cat.label.replace(/^\S+\s/,'')+' : ça ressemble à quoi chez toi ?';
+      cat.cases.forEach(function(c,i){btn(c.label,function(){answer(cat,c);},i);});
+      btn('↩ Autre souci',home,cat.cases.length);
     });
   }
-  function answer(text){
-    msg.textContent=text;
-    choices.innerHTML='';
-    actions.innerHTML='<a class="fbi-bot-action call" href="tel:+33651854152">📞 Appeler Jean-Baptiste — 06 51 85 41 52</a><a class="fbi-bot-action" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20la%20belette%20m%27a%20envoy%C3%A9%20vers%20vous%20pour%20un%20bug." target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>';
-    var again=document.createElement('button');
-    again.type='button';
-    again.textContent='↩ Autre bug';
-    again.addEventListener('click',showChoices);
-    choices.appendChild(again);
+  function answer(cat,c){
+    happy();typing(function(){
+      step.textContent='Premiers réflexes — sans rien casser';search.hidden=true;
+      var html='<strong>'+c.label+'</strong><ol>';
+      c.steps.forEach(function(s){html+='<li>'+s+'</li>';});
+      html+='</ol><p style="margin:10px 0 0">'+c.call+'</p>';
+      msg.innerHTML=html;
+      actions.innerHTML='<a class="fbi-bot-action call" href="tel:+33651854152">📞 Appeler Jean-Baptiste — 06 51 85 41 52</a><a class="fbi-bot-action" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20la%20belette%20m%27a%20envoy%C3%A9%20vers%20vous%20pour%20un%20bug." target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>';
+      btn('↩ Autre bug',home,0);
+      btn('↩ Retour : '+cat.label.replace(/^\S+\s/,''),function(){showCases(cat);},1);
+    });
   }
-  function setOpen(open){
-    panel.hidden=!open;
+  search.addEventListener('input',function(){
+    var q=norm(search.value.trim());choices.innerHTML='';actions.innerHTML='';
+    if(q.length<2){DB.forEach(function(cat,i){btn(cat.label,function(){showCases(cat);},i);});return;}
+    var found=0;
+    DB.forEach(function(cat){cat.cases.forEach(function(c){
+      if(norm(cat.label+' '+cat.kw+' '+c.label+' '+c.kw).indexOf(q)>-1&&found<6){
+        btn(cat.label.split(' ')[0]+' '+c.label,function(){answer(cat,c);},found);found++;
+      }});});
+    if(!found){msg.textContent="Je n'ai pas ça dans ma base. Choisis un souci ci-dessous ou appelle Jean-Baptiste, il saura.";home2();}
+    else{msg.textContent='Voilà ce que je trouve pour « '+search.value.trim()+' » :';}
+    function home2(){DB.forEach(function(cat,i){btn(cat.label,function(){showCases(cat);},i);});}
+  });
+  function setOpen(open){panel.hidden=!open;panel.classList.toggle('open',open);
     launcher.setAttribute('aria-expanded',open?'true':'false');
-    if(open){close.focus();}else{launcher.focus();}
-  }
+    if(open){home();close.focus();}else{launcher.focus();}}
   launcher.addEventListener('click',function(){setOpen(panel.hidden);});
   close.addEventListener('click',function(){setOpen(false);});
-  document.addEventListener('keydown',function(event){
-    if(event.key==='Escape'&&!panel.hidden){setOpen(false);}
-  });
-  showChoices();
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){setOpen(false);}});
+  home();
 })();
 </script>
 
