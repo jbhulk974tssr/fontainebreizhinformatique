@@ -6,11 +6,11 @@
 <link rel="icon" href="belette-bot.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assistance & Conseil Informatique à Pleumeleuc et Rennes | Fontaine Breizh Informatique</title>
-<meta name="description" content="Assistance informatique de proximité et à domicile à Pleumeleuc, Bédée, Montfort-sur-Meu, Mordelles, Le Rheu, Pacé et Rennes. Diagnostic inclus, PC, téléphone Android et Apple, Linux, Wi-Fi, désinfection virus.">
+<title>Dépannage informatique à domicile à Pleumeleuc et Bédée | Fontaine Breizh Informatique</title>
+<meta name="description" content="Dépannage informatique à domicile à Pleumeleuc, Bédée et alentours : PC lent, Wi-Fi, virus, téléphone Android et Apple, Linux. Prix annoncés avant intervention, déplacement offert à moins de 15 km.">
 <link rel="canonical" href="https://www.fontainebreizhinformatique.fr/">
 
-<meta property="og:title" content="Fontaine Breizh Informatique - Votre expert IT local & à domicile">
+<meta property="og:title" content="Dépannage informatique à domicile à Pleumeleuc et Bédée">
 <meta property="og:description" content="PC lent, Wi-Fi, virus, passage à Linux et réseaux sociaux : accompagnement de proximité sur le bassin rennais. Diagnostic inclus.">
 <meta property="og:image" content="https://www.fontainebreizhinformatique.fr/logo.jpg">
 <meta property="og:url" content="https://www.fontainebreizhinformatique.fr">
@@ -297,6 +297,22 @@
 #services .card ul.season-chips li span:last-child{text-align:left;justify-self:start}
 #services .phone-card ul li{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
 #services .phone-card .price{white-space:nowrap;text-align:right}
+
+/* AUDIT CONVERSION 23/12 : un parcours, un appel clair, moins de détours */
+.hero .cta .call-hero{background:#facc15;color:#422006;border-color:#facc15}
+.hero-proof{margin:.8rem 0 0;color:#cbd5e1;font-size:.96rem;line-height:1.5}
+.hero-proof a{color:#4ade80;font-weight:700}
+.hero-socials .gbp{font-weight:800}
+#services .card-cta{margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(148,163,184,.22)}
+#services .card-cta a{color:#4ade80;font-weight:800;text-decoration:none}
+#services .card-cta a:hover,#services .card-cta a:focus-visible{text-decoration:underline}
+.contact-reassurance{margin:.9rem 0 0;color:#cbd5e1;line-height:1.55}
+@media(max-width:760px){
+  .hero-grid{display:flex;flex-direction:column}
+  .hero-copy{order:1}
+  .hero-logo-box{order:2;max-width:280px;margin:1.25rem auto 0}
+  .hero .cta a{flex:1 1 100%;justify-content:center}
+}
 </style>
 <div class="season-banner">🎄 Joyeux Noël ! Horaires des fêtes : 24 et 26 décembre 9 h–12 h, fermé les 25, 31 décembre et 1er janvier. Transfert et mise en route dès le samedi 26 au matin.</div>
 
@@ -314,12 +330,10 @@
 
     <ul class="nav-links" id="nav-links">
       <li><a href="#services">Services & tarifs</a></li>
-      <li><a href="#deroulement">Intervention</a></li>
       <li><a href="#avis">Avis clients</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#lab" class="lab-link"><i class="fas fa-flask"></i> Labo Geek</a></li>
-      <li><a href="#" id="pal-open" class="kbd-hint" title="Palette de commandes (Ctrl+K)">Ctrl K</a></li>
+      <li><a href="#faq">FAQ & zone</a></li>
       <li><a class="btn" href="#contact">Contact</a></li>
+      <li><a href="#lab" class="lab-link"><i class="fas fa-flask"></i> Labo Geek</a></li>
     </ul>
   </div>
 </nav>
@@ -330,22 +344,19 @@
     <div class="hero-logo-box">
       <img class="hero-logo" src="logo.jpg" alt="Logo Fontaine Breizh Informatique Complet" fetchpriority="high" decoding="async">
     </div>
-    <div>
+    <div class="hero-copy">
       <p class="tssr"><i class="fas fa-award" aria-hidden="true"></i><span class="tssr-text">Titre professionnel <b>TSSR</b> · Expert Systèmes &amp; Réseaux</span></p>
-      <h1>L'assistance informatique et le conseil tech pensés pour votre <span>sérénité</span> 🎄</h1>
-      <p class="lead">PC offert à Noël ? Mise en route dès le samedi 26 au matin. PC lent, Wi-Fi capricieux, virus ou passage à Linux : diagnostic inclus et <strong>déplacement offert à moins de 15 km</strong> autour de Pleumeleuc.</p>
+      <h1>Dépannage informatique <span>à domicile</span> à Pleumeleuc et Bédée</h1>
+      <p class="lead">PC lent, Wi-Fi capricieux, virus, téléphone bloqué ou passage à Linux : je me déplace chez vous, avec un diagnostic honnête et des <strong>prix annoncés avant intervention</strong>. Téléphone dès 35 €, PC et Wi-Fi dès 49 €, <strong>déplacement offert à moins de 15 km</strong>.</p>
       <div class="cta">
-        <a class="btn" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20je%20vous%20contacte%20depuis%20votre%20site%20pour%20un%20diagnostic." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Écrire sur WhatsApp</a>
-        <a class="btn ghost" href="#contact"><i class="fas fa-paper-plane"></i> Décrire mon besoin</a>
+        <a class="btn call-hero" href="tel:+33651854152"><i class="fas fa-phone-alt"></i> Appeler le 06 51 85 41 52</a>
+        <a class="btn ghost" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20je%20vous%20contacte%20depuis%20votre%20site%20pour%20un%20souci%20informatique%20%C3%A0%20domicile." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Écrire sur WhatsApp</a>
       </div>
+      <p class="hero-proof">Sans engagement : si la réparation ne vaut pas le coup, je vous le dis franchement. Vous préférez écrire ? <a href="#contact">Décrivez votre souci en quelques mots</a>.</p>
 
       <!-- LOGOS RÉSEAUX SOCIAUX -->
       <div class="hero-socials">
-        <span>Suivez-moi :</span>
-        <a href="https://www.facebook.com/people/Fontaine-Breizh-Informatique/61594181472791/" target="_blank" rel="noopener noreferrer" class="soc-pill fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
-        <a href="https://www.instagram.com/fontaine.breizh.it/" target="_blank" rel="noopener noreferrer" class="soc-pill ig" aria-label="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
-        <a href="https://www.tiktok.com/@fontainebreizhit" target="_blank" rel="noopener noreferrer" class="soc-pill tt" aria-label="TikTok"><i class="fab fa-tiktok"></i> TikTok</a>
-        <a href="https://share.google/q0WLynfvsGCFjCLWZ" target="_blank" rel="noopener noreferrer" class="soc-pill gbp" aria-label="Avis Google"><i class="fab fa-google"></i> 4,4 ★ sur Google (9 avis)</a>
+        <a href="https://share.google/q0WLynfvsGCFjCLWZ" target="_blank" rel="noopener noreferrer" class="soc-pill gbp" aria-label="Voir les avis Google"><i class="fab fa-google"></i> 4,4 ★ sur Google (9 avis)</a>
       </div>
       <div class="hero-tech" style="display:flex;align-items:center;gap:14px;margin-top:18px">
         <img src="photo-profil.jpg" alt="Jean-Baptiste Fontaine, technicien Fontaine Breizh Informatique, et sa mascotte belette" width="84" height="84" style="border-radius:50%;object-fit:cover;border:3px solid #009B4D" loading="lazy">
@@ -362,7 +373,7 @@
       <li>Diagnostic inclus</li>
       <li>Déplacement offert à moins de 15 km</li>
       <li>Indépendant & sans vente de matériel</li>
-      <li>Particuliers et professionnels</li>
+      <li>Prix annoncés avant intervention</li>
     </ul>
   </div>
 </div>
@@ -397,6 +408,7 @@
           <li><span>Réinstallation complète OS</span> <span class="price">79 €</span></li>
         </ul>
         <p class="note icon-note"><i class="fas fa-map-marker-alt" style="color:var(--g)"></i><span class="note-text">Déplacement offert à moins de 15 km autour de Pleumeleuc.<br><small>TVA non applicable, art. 293 B du CGI.</small></span></p>
+        <p class="card-cta"><a href="depannage-informatique-pleumeleuc/">Voir le dépannage et les prix →</a></p>
       </article>
 
 
@@ -410,6 +422,7 @@
           <li><span>Casse, écran, pièces à changer</span> <span class="price">Orientation confrère</span></li>
         </ul>
         <p class="note icon-note"><i class="fas fa-shield-halved" style="color:var(--g)"></i><span class="note-text">Aucun code à donner : on sécurise ensemble, calmement. Casse, écran ou pièces : je sauvegarde si possible et je vous oriente vers un confrère réparateur, je ne change pas les pièces.<br><small>Déplacement offert à moins de 15 km · TVA non applicable, art. 293 B du CGI.</small></span></p>
+        <p class="card-cta"><a href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20j%27ai%20un%20souci%20avec%20mon%20t%C3%A9l%C3%A9phone%20Android%20ou%20Apple." target="_blank" rel="noopener noreferrer">Demander l’assistance téléphone →</a></p>
       </article>
 
       <article class="card">
@@ -424,6 +437,7 @@
           <img src="mascotte.jpg" alt="Mascotte belette de Fontaine Breizh Informatique" loading="lazy">
           <span>La belette bretonne vous guide vers l'open source.</span>
         </div>
+        <p class="card-cta"><a href="passage-linux-pleumeleuc/">Voir le passage à Linux →</a></p>
       </article>
 
       <article class="card">
@@ -439,10 +453,11 @@
     </div>
   </div>
 </section>
+        <p class="card-cta"><a href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20je%20vous%20contacte%20pour%20un%20besoin%20professionnel." target="_blank" rel="noopener noreferrer">Parler de votre besoin professionnel →</a></p>
 
 
 <!-- PAGES SERVICES -->
-<section id="pages-services"><div class="wrap"><h2>Nos services à domicile, en détail</h2><p class="sub">Pleumeleuc, Bédée et alentours — prix annoncés avant intervention, déplacement offert à moins de 15 km.</p><div class="cards"><article class="card"><a href="depannage-informatique-pleumeleuc/" aria-label="Voir Dépannage à domicile"><img class="service-thumb" src="images/service-depannage.jpg" alt="Illustration Fontaine Breizh Informatique : ordinateur portable réparé, engrenage et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19h19M9 10l2 2 4-4"/></svg><span>Dépannage informatique à domicile</span></h3><p><span class="price-badge">Bilan 49 €</span></p><p>Votre PC rame, bloque ou ne démarre plus ?</p><p><a href="depannage-informatique-pleumeleuc/">Voir le service et les prix →</a></p></article><article class="card"><a href="wifi-reseau-pleumeleuc/" aria-label="Voir Wi-Fi dans toute la maison"><img class="service-thumb" src="images/service-wifi.jpg" alt="Illustration Fontaine Breizh Informatique : maison connectée en Wi-Fi et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11.5a12 12 0 0 1 16 0M6.8 15a7.5 7.5 0 0 1 10.4 0"/><circle cx="12" cy="18.6" r="1" fill="currentColor" stroke="none"/><path d="M4 21h16"/></svg><span>Optimisation Wi-Fi et réseau</span></h3><p><span class="price-badge">Optimisation 49 €</span></p><p>Le Wi-Fi ne passe pas dans toute la maison ?</p><p><a href="wifi-reseau-pleumeleuc/">Voir le service et les prix →</a></p></article><article class="card"><a href="recuperation-donnees-pleumeleuc/" aria-label="Voir Photos et données protégées"><img class="service-thumb" src="images/service-donnees.jpg" alt="Illustration Fontaine Breizh Informatique : photos sauvegardées, disque protégé et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="2"/><circle cx="8" cy="10" r="1.6"/><path d="m4 18 4-4 3 3 2-2 3 3M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></svg><span>Sauvegarde et récupération de données</span></h3><p><span class="price-badge">Devis clair avant</span></p><p>Des photos ou des documents à récupérer ?</p><p><a href="recuperation-donnees-pleumeleuc/">Voir le service et les prix →</a></p></article><article class="card"><a href="passage-linux-pleumeleuc/" aria-label="Voir Linux, seconde vie du PC"><img class="service-thumb" src="images/service-linux.jpg" alt="Illustration Fontaine Breizh Informatique : terminal Linux, feuille verte et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4M17 4c.2 2.4-1.2 4-3.6 4.6C13.6 6.2 15 4.6 17 4Z"/></svg><span>Passage à Linux</span></h3><p><span class="price-badge">Devis · système gratuit</span></p><p>Votre vieux PC peut encore servir, avec Linux</p><p><a href="passage-linux-pleumeleuc/">Voir le service et les prix →</a></p></article></div></div></section>
+<section id="pages-services"><div class="wrap"><h2>Le détail par souci, avant d’appeler</h2><p class="sub">Quatre pages courtes pour vérifier ce qui est fait, le prix et le déroulement à Pleumeleuc, Bédée et alentours.</p><div class="cards"><article class="card"><a href="depannage-informatique-pleumeleuc/" aria-label="Voir Dépannage à domicile"><img class="service-thumb" src="images/service-depannage.jpg" alt="Illustration Fontaine Breizh Informatique : ordinateur portable réparé, engrenage et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19h19M9 10l2 2 4-4"/></svg><span>Dépannage informatique à domicile</span></h3><p><span class="price-badge">Bilan 49 €</span></p><p>Votre PC rame, bloque ou ne démarre plus ?</p><p><a href="depannage-informatique-pleumeleuc/">Voir le service et les prix →</a></p></article><article class="card"><a href="wifi-reseau-pleumeleuc/" aria-label="Voir Wi-Fi dans toute la maison"><img class="service-thumb" src="images/service-wifi.jpg" alt="Illustration Fontaine Breizh Informatique : maison connectée en Wi-Fi et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11.5a12 12 0 0 1 16 0M6.8 15a7.5 7.5 0 0 1 10.4 0"/><circle cx="12" cy="18.6" r="1" fill="currentColor" stroke="none"/><path d="M4 21h16"/></svg><span>Optimisation Wi-Fi et réseau</span></h3><p><span class="price-badge">Optimisation 49 €</span></p><p>Le Wi-Fi ne passe pas dans toute la maison ?</p><p><a href="wifi-reseau-pleumeleuc/">Voir le service et les prix →</a></p></article><article class="card"><a href="recuperation-donnees-pleumeleuc/" aria-label="Voir Photos et données protégées"><img class="service-thumb" src="images/service-donnees.jpg" alt="Illustration Fontaine Breizh Informatique : photos sauvegardées, disque protégé et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="2"/><circle cx="8" cy="10" r="1.6"/><path d="m4 18 4-4 3 3 2-2 3 3M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></svg><span>Sauvegarde et récupération de données</span></h3><p><span class="price-badge">Devis clair avant</span></p><p>Des photos ou des documents à récupérer ?</p><p><a href="recuperation-donnees-pleumeleuc/">Voir le service et les prix →</a></p></article><article class="card"><a href="passage-linux-pleumeleuc/" aria-label="Voir Linux, seconde vie du PC"><img class="service-thumb" src="images/service-linux.jpg" alt="Illustration Fontaine Breizh Informatique : terminal Linux, feuille verte et belette mascotte" width="1200" height="675" loading="lazy"></a><h3><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4M17 4c.2 2.4-1.2 4-3.6 4.6C13.6 6.2 15 4.6 17 4Z"/></svg><span>Passage à Linux</span></h3><p><span class="price-badge">Devis · système gratuit</span></p><p>Votre vieux PC peut encore servir, avec Linux</p><p><a href="passage-linux-pleumeleuc/">Voir le service et les prix →</a></p></article></div></div></section>
 <!-- DÉROULEMENT -->
 <section id="deroulement" class="alt">
   <div class="wrap">
@@ -498,8 +513,8 @@
       </article>
     </div>
     <div class="cta" id="avis-cta" style="margin-top:1.8rem; justify-content:center">
-      <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJH4ggSQMorEIRKAMJm79BP30" target="_blank" rel="noopener noreferrer"><i class="fas fa-pen"></i> Laisser un avis Google</a>
-      <a class="btn ghost" href="https://share.google/q0WLynfvsGCFjCLWZ" target="_blank" rel="noopener noreferrer"><i class="fab fa-google"></i> Voir tous les avis</a>
+      <a class="btn" href="https://share.google/q0WLynfvsGCFjCLWZ" target="_blank" rel="noopener noreferrer"><i class="fab fa-google"></i> Voir tous les avis Google</a>
+      <a class="btn ghost" href="https://search.google.com/local/writereview?placeid=ChIJH4ggSQMorEIRKAMJm79BP30" target="_blank" rel="noopener noreferrer"><i class="fas fa-pen"></i> Laisser un avis</a>
     </div>
   </div>
 </section>
@@ -546,7 +561,12 @@
     </details>
     <details>
       <summary>Quels sont les tarifs des prestations ?</summary>
-      <p>Le diagnostic est inclus. Les forfaits sont transparents : 49 € pour l'optimisation Wi-Fi/réseau, 65 € pour la désinfection de virus et adwares, et 79 € pour la réinstallation complète de l'OS. Pour les professionnels, devis sur mesure.</p>
+      <p>Le diagnostic est inclus et le prix est annoncé avant intervention : assistance téléphone 35 €, bilan PC ou optimisation Wi-Fi/réseau 49 €, désinfection virus et adwares 65 €, réinstallation complète du système 79 €. Récupération de données, Linux et professionnels : devis clair avant de commencer.</p>
+    </details>
+
+    <details>
+      <summary>Et si la réparation ne vaut pas le coup ?</summary>
+      <p>Je vous le dis avant de facturer une réparation inutile. On regarde alors ensemble l’option la plus raisonnable : garder la machine, la faire évoluer, passer à Linux ou la remplacer.</p>
     </details>
 
     <details>
@@ -568,8 +588,8 @@
 <section id="contact">
   <div class="wrap contact-grid">
     <div>
-      <h2>Décrire mon besoin</h2>
-      <p class="sub">En deux minutes, votre message s'ouvre prêt à être envoyé sur WhatsApp.</p>
+      <h2>Parlez-moi de votre souci</h2>
+      <p class="sub">Quelques mots suffisent : votre message s’ouvre prêt à être envoyé sur WhatsApp, sans créer de compte.</p>
       <form id="f">
         <label>Votre prénom
           <input id="n" autocomplete="given-name" placeholder="Ex : Muriel" required>
@@ -590,11 +610,12 @@
         </label>
         <button class="btn" type="submit"><i class="fab fa-whatsapp"></i> Envoyer sur WhatsApp</button>
       </form>
+      <p class="contact-reassurance">Sans engagement : je vous réponds franchement sur ce qui vaut le coup, avant tout rendez-vous.</p>
     </div>
 
     <div class="contact-card">
-      <h2>Contact direct & réseaux</h2>
-      <p class="sub">Retrouvez toutes mes coordonnées et suivez mes actus sur les réseaux sociaux :</p>
+      <h2>Ou contactez-moi directement</h2>
+      <p class="sub">Par téléphone, WhatsApp ou e-mail. Les réseaux sont là pour suivre les actus, pas pour attendre une réponse urgente.</p>
       <ul class="contact-list">
         <li><i class="fas fa-phone-alt"></i> <a href="tel:+33651854152">06 51 85 41 52</a></li>
         <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/33651854152" target="_blank" rel="noopener noreferrer">Discuter sur WhatsApp</a></li>
