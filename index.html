@@ -484,6 +484,94 @@
   <a class="w" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20j'ai%20besoin%20de%20vos%20services%20informatiques%20à%20domicile." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> <span>WhatsApp</span></a>
 </div>
 
+<!-- BOT BELETTE : assistant scripté local, aucune donnée collectée -->
+<style>
+#fbi-bot-launcher{position:fixed;left:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:10px;border:2px solid #22c55e;border-radius:999px;background:#052e16;color:#fff;padding:7px 16px 7px 7px;font:700 15px system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);cursor:pointer}
+#fbi-bot-launcher img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#fbi-bot-launcher:focus-visible,#fbi-bot-panel button:focus-visible,#fbi-bot-panel a:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+#fbi-bot-panel{position:fixed;left:16px;bottom:82px;z-index:9999;width:min(380px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 110px));overflow:auto;box-sizing:border-box;background:#111827;color:#fff;border:2px solid #22c55e;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:system-ui,sans-serif}
+#fbi-bot-panel[hidden]{display:none}
+.fbi-bot-head{display:flex;align-items:center;gap:12px;padding-right:38px}
+.fbi-bot-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #22c55e}
+.fbi-bot-head h2{font-size:23px;line-height:1.15;margin:0;color:#fff}
+.fbi-bot-head p{margin:3px 0 0;color:#86efac;font-style:italic}
+#fbi-bot-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:#1f2937;color:#fff;font-size:22px;cursor:pointer}
+#fbi-bot-msg{background:#14532d;border-radius:16px;padding:14px;margin:16px 0;font-size:16px;line-height:1.45}
+#fbi-bot-choices{display:grid;gap:9px}
+#fbi-bot-choices button{font:700 15px system-ui,sans-serif;text-align:left;border:1px solid #374151;border-radius:13px;background:#1f2937;color:#fff;padding:12px 14px;cursor:pointer}
+#fbi-bot-choices button:hover{background:#166534}
+.fbi-bot-action{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:13px;padding:13px 14px;margin-top:10px;background:#22c55e;color:#052e16}
+.fbi-bot-action.call{background:#facc15;color:#422006}
+.fbi-bot-note{color:#cbd5e1;font-size:12.5px;line-height:1.45;margin:14px 0 0}
+@media(max-width:560px){#fbi-bot-launcher{left:10px;bottom:10px;font-size:14px}#fbi-bot-panel{left:10px;bottom:76px;width:calc(100vw - 20px)}}
+</style>
+<button id="fbi-bot-launcher" type="button" aria-controls="fbi-bot-panel" aria-expanded="false">
+  <img src="belette-bot.jpg" alt="" width="46" height="46">
+  <span>C'est quoi ton bug ?</span>
+</button>
+<section id="fbi-bot-panel" role="dialog" aria-modal="false" aria-labelledby="fbi-bot-title" hidden>
+  <button id="fbi-bot-close" type="button" aria-label="Fermer l'assistant belette">×</button>
+  <div class="fbi-bot-head">
+    <img src="belette-bot.jpg" alt="La belette de Fontaine Breizh Informatique" width="64" height="64">
+    <div><h2 id="fbi-bot-title">C'est quoi ton bug ?</h2><p>La belette de Jean-Baptiste</p></div>
+  </div>
+  <div id="fbi-bot-msg" aria-live="polite">Salut, moi c'est la belette de Jean-Baptiste. Ton souci concerne quoi ?</div>
+  <div id="fbi-bot-choices"></div>
+  <div id="fbi-bot-actions"></div>
+  <p class="fbi-bot-note">Assistant automatique, pas Jean-Baptiste en direct. Aucune donnée collectée, aucun cookie. Ne donne jamais mot de passe, code bancaire ou accès à distance ici.</p>
+</section>
+<script>
+(function(){
+  var launcher=document.getElementById('fbi-bot-launcher');
+  var panel=document.getElementById('fbi-bot-panel');
+  var close=document.getElementById('fbi-bot-close');
+  var msg=document.getElementById('fbi-bot-msg');
+  var choices=document.getElementById('fbi-bot-choices');
+  var actions=document.getElementById('fbi-bot-actions');
+  var greeting="Salut, moi c'est la belette de Jean-Baptiste. Ton souci concerne quoi ?";
+  var data=[
+    ["PC lent","On regarde d'abord ce qui rame : démarrage, disque plein, mises à jour ou programme gourmand. Jean-Baptiste peut faire le bilan à domicile."],
+    ["Wi-Fi / Internet","Wi-Fi absent d'une pièce, coupures ou box capricieuse : on vérifie le signal et les réglages avant de changer du matériel."],
+    ["Virus ou fenêtre bizarre","Fenêtre qui demande de payer ou d'appeler un numéro inconnu ? Ne paie rien, ne clique pas. Éteins, puis appelle Jean-Baptiste."],
+    ["Nouveau PC / transfert","Transfert de fichiers, comptes, photos, imprimante et contrôle parental : Jean-Baptiste met le nouveau PC en route chez toi."],
+    ["Tarifs et zone","Pleumeleuc, Bédée et alentours, déplacement offert à moins de 15 km. Diagnostic inclus, prix annoncé avant intervention."]
+  ];
+  function showChoices(){
+    msg.textContent=greeting;
+    actions.innerHTML='';
+    choices.innerHTML='';
+    data.forEach(function(item){
+      var button=document.createElement('button');
+      button.type='button';
+      button.textContent=item[0];
+      button.addEventListener('click',function(){answer(item[1]);});
+      choices.appendChild(button);
+    });
+  }
+  function answer(text){
+    msg.textContent=text;
+    choices.innerHTML='';
+    actions.innerHTML='<a class="fbi-bot-action call" href="tel:+33651854152">📞 Appeler Jean-Baptiste — 06 51 85 41 52</a><a class="fbi-bot-action" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20la%20belette%20m%27a%20envoy%C3%A9%20vers%20vous%20pour%20un%20bug." target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>';
+    var again=document.createElement('button');
+    again.type='button';
+    again.textContent='↩ Autre bug';
+    again.addEventListener('click',showChoices);
+    choices.appendChild(again);
+  }
+  function setOpen(open){
+    panel.hidden=!open;
+    launcher.setAttribute('aria-expanded',open?'true':'false');
+    if(open){close.focus();}else{launcher.focus();}
+  }
+  launcher.addEventListener('click',function(){setOpen(panel.hidden);});
+  close.addEventListener('click',function(){setOpen(false);});
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&!panel.hidden){setOpen(false);}
+  });
+  showChoices();
+})();
+</script>
+
 <script src="geek.js" defer></script>
 </body>
 </html>
