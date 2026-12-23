@@ -142,7 +142,24 @@
 <style>
 .season-banner{background:linear-gradient(90deg,#14532d,#166534);color:#fff;text-align:center;padding:.6rem 1rem;font-weight:600;font-size:.95rem}
 .season-banner a{color:#fde68a;text-decoration:underline}
-.season-card{border:2px solid #b91c1c;background:#fff7ed}
+/* OPTIMISATION ACCUEIL 23/12 : carte Noël lisible, quiz retiré (bot belette), citation compacte */
+.season-card{grid-column:1/-1;border:2px solid #22c55e;background:linear-gradient(135deg,#052e16 0%,#14532d 58%,#7f1d1d 130%);color:#fff;box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 28px rgba(34,197,94,.18)}
+.season-card h3{color:#fff;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.25}
+.season-card p{color:#ecfdf5;font-size:1.02rem;max-width:820px}
+.season-chips{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;margin:.15rem 0 0;padding:0}
+.season-chips li{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);color:#fff;border-radius:999px;padding:.42rem .75rem;font-weight:700;font-size:.92rem}
+.season-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.35rem}
+.season-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:10px;padding:.78rem 1.15rem;font-weight:800;text-decoration:none}
+.season-actions .call{background:#facc15;color:#422006}
+.season-actions .wa{background:#22c55e;color:#052e16}
+.season-actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.top-interactive.quote-strip{padding:1.15rem 0}
+.top-interactive.quote-strip .interaction-grid{grid-template-columns:1fr}
+.top-interactive.quote-strip .quote-box{padding:1rem 1.25rem;gap:.35rem}
+.top-interactive.quote-strip .quote-badge{margin-bottom:0}
+.top-interactive.quote-strip .quote-text{padding:.3rem 0;margin:0;font-size:1.08rem}
+.top-interactive.quote-strip .quote-footer{border-top:0;padding-top:.35rem}
+@media(max-width:560px){.season-actions a{flex:1 1 100%}.season-card{padding:1.35rem}}
 
 /* ICONES + IMAGES PAGES SERVICES */
 #pages-services .svc-icon{width:1em;height:1em;vertical-align:-.12em}
@@ -182,12 +199,12 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-logo-box">
-      <img class="hero-logo" src="logo.jpg" alt="Logo Fontaine Breizh Informatique Complet">
+      <img class="hero-logo" src="logo.jpg" alt="Logo Fontaine Breizh Informatique Complet" fetchpriority="high" decoding="async">
     </div>
     <div>
       <p class="tssr"><i class="fas fa-award"></i> Titre professionnel <b>TSSR</b> · Expert Systèmes & Réseaux</p>
       <h1>L'assistance informatique et le conseil tech pensés pour votre <span>sérénité</span> 🎄</h1>
-      <p class="lead">Un PC offert à Noël ? Je vous aide pour le transfert, les comptes, le contrôle parental, les mises à jour et la sauvegarde, dès le samedi 26 au matin. PC lent, Wi-Fi capricieux, virus, passage à Linux : diagnostic gratuit et <strong>déplacement à domicile</strong> (15 km autour de Pleumeleuc).</p>
+      <p class="lead">PC offert à Noël ? Mise en route dès le samedi 26 au matin. PC lent, Wi-Fi capricieux, virus ou passage à Linux : diagnostic inclus et <strong>déplacement à domicile</strong> (15 km autour de Pleumeleuc).</p>
       <div class="cta">
         <a class="btn" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20je%20vous%20contacte%20depuis%20votre%20site%20pour%20un%20diagnostic." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Écrire sur WhatsApp</a>
         <a class="btn ghost" href="#contact"><i class="fas fa-paper-plane"></i> Décrire mon besoin</a>
@@ -221,27 +238,9 @@
   </div>
 </div>
 
-<!-- WIDGETS INTERACTIFS -->
-<section class="top-interactive alt">
+<!-- CITATION GEEK COMPACTE (quiz retiré : doublon avec le bot belette) -->
+<section class="top-interactive alt quote-strip" aria-label="Citation geek du jour">
   <div class="wrap interaction-grid">
-    <!-- Mini-Quiz -->
-    <div class="interactive-box quiz-box" id="quiz-container">
-      <h3 id="quiz-question">🛠️ Quel est votre problème informatique du moment ?</h3>
-      <p class="quiz-sub" id="quiz-subtitle">Sélectionnez votre situation pour un diagnostic instantané et une solution sur mesure :</p>
-      <div class="quiz-options" id="quiz-options">
-        <button class="quiz-btn" data-choice="0">💻 Mon PC est trop lent, bloqué ou infecté</button>
-        <button class="quiz-btn" data-choice="1">📢 Mes réseaux sociaux manquent de visibilité pro</button>
-        <button class="quiz-btn" data-choice="2">🐧 Mon PC Windows 10 vieillit, je veux le sauver</button>
-      </div>
-      <div class="quiz-result" id="quiz-result">
-        <p id="quiz-verdict"></p>
-        <div class="cta" style="justify-content:center">
-          <a id="quiz-wa" href="https://wa.me/33651854152" class="btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Réserver sur WhatsApp</a>
-          <button class="btn ghost" id="quiz-reset" type="button">Recommencer</button>
-        </div>
-      </div>
-    </div>
-
     <!-- Pépite Geek / Actu du jour -->
     <div class="interactive-box quote-box">
       <div class="quote-badge"><i class="fas fa-mug-hot"></i> La citation tech du jour</div>
@@ -261,8 +260,17 @@
     <p class="sub">Approche 100 % conseil et service : on répare et optimise ce que vous possédez déjà.</p>
     <div class="cards">
       <article class="card season-card">
-        <h3>🎄 PC offert à Noël ? Mise en route dès le 26</h3>
-        <p>Transfert de vos fichiers, création des comptes, contrôle parental, mises à jour et sauvegarde : le PC offert à Noël, prêt à l'emploi. Reprise le samedi 26 décembre au matin, appelez Jean-Baptiste pour en parler.</p>
+        <h3>🎄 PC offert à Noël ? Mise en route dès le samedi 26</h3>
+        <p>Jean-Baptiste vient chez vous et laisse le nouveau PC prêt à l'emploi, sans prise de tête pour la famille.</p>
+        <ul class="season-chips" aria-label="Ce qui est fait pendant la mise en route">
+          <li>✓ Transfert des fichiers</li>
+          <li>✓ Comptes et contrôle parental</li>
+          <li>✓ Mises à jour et sauvegarde</li>
+        </ul>
+        <div class="season-actions">
+          <a class="call" href="tel:+33651854152">📞 Appeler le 06 51 85 41 52</a>
+          <a class="wa" href="https://wa.me/33651854152?text=Bonjour%20Jean-Baptiste%2C%20on%20m%27a%20offert%20un%20PC%20%C3%A0%20No%C3%ABl%2C%20je%20voudrais%20une%20mise%20en%20route%20%C3%A0%20domicile." target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
+        </div>
       </article>
 
       <article class="card">
