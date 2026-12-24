@@ -1256,3 +1256,19 @@ footer {
   body .brand img{height:34px;flex:0 0 auto}
   body .nav-toggle{flex:0 0 auto}
 }
+
+
+/* ===== Hero PC : centre + elargi (24/12/2026) =====
+   Le hero ne contient que .hero-copy : l'ancienne grille 440px/1fr le collait a gauche.
+   Une seule colonne large et centree au-dessus du mobile. */
+@media (min-width: 761px) {
+  .hero .wrap { width: min(1320px, 94vw); }
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .hero .hero-copy { width: 100%; max-width: 1080px; margin-inline: auto; text-align: center; }
+  .hero .tssr, .hero .cta-row, .hero .socials, .hero .hero-tech { justify-content: center; }
+  .hero .lead { max-width: 880px; margin-inline: auto; }
+}
+@media (min-width: 1101px) {
+  .hero .hero-copy h1 { font-size: clamp(2.6rem, 4.2vw, 3.6rem); }
+}
+@media (min-width: 761px) {  body .hero .hero-grid { grid-template-columns: minmax(0, 1fr); }}
