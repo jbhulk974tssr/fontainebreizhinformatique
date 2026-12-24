@@ -1272,3 +1272,7 @@ footer {
   .hero .hero-copy h1 { font-size: clamp(2.6rem, 4.2vw, 3.6rem); }
 }
 @media (min-width: 761px) {  body .hero .hero-grid { grid-template-columns: minmax(0, 1fr); }}
+@media (min-width: 761px) {
+  .hero .cta, .hero .hero-socials { justify-content: center; }
+  .hero .tssr { text-align: center; }
+}
