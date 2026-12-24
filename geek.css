@@ -1238,3 +1238,21 @@ footer {
   background: #20bd5a;
   color: #0b141a;
 }
+
+/* ===== Correctifs responsive - 24/12/2026 =====
+   Tablette / petit PC : le hero gardait une colonne image de 560px des 761px,
+   ce qui ecrasait le texte (ex. iPad 768px). Colonnes equilibrees jusqu'a 1100px.
+   Mobile : le nom dans l'en-tete etait tronque sous le bouton menu. */
+@media (min-width:761px) and (max-width:1100px){
+  body .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.75rem}
+  body .nav-links{gap:.85rem}
+  body .brand{font-size:1.05rem}
+}
+@media (max-width:760px){
+  body .hero-grid>*{min-width:0}
+}
+@media (max-width:560px){
+  body .brand{font-size:.95rem;gap:.55rem;min-width:0;flex:1 1 auto;line-height:1.15}
+  body .brand img{height:34px;flex:0 0 auto}
+  body .nav-toggle{flex:0 0 auto}
+}
