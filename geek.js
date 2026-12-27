@@ -157,7 +157,7 @@
     if (COMMUNS.includes(v.toLowerCase())) bits = 8;
     const s = Math.pow(2, bits) / 2e10;
     const dur = s < 1 ? 'instantané' : s < 3600 ? Math.round(s / 60 + .5) + ' min' : s < 31536000 ? Math.round(s / 86400) + ' jours' : s < 3.1536e10 ? Math.round(s / 31536000) + ' ans' : 'des siècles';
-    const lvl = bits < 40 ? ['Faible', '#dc2626'] : bits < 60 ? ['Moyen', '#f59e0b'] : bits < 80 ? ['Bon', '#38bdf8'] : ['Excellent', '#00c853'];
+    const lvl = bits < 40 ? ['Faible', '#dc2626'] : bits < 60 ? ['Moyen', '#2563eb'] : bits < 80 ? ['Bon', '#38bdf8'] : ['Excellent', '#00c853'];
     $('#pbar').style.width = Math.min(100, bits) + '%'; $('#pbar').style.background = lvl[1];
     $('#ptxt').textContent = `${lvl[0]} (~${Math.round(bits)} bits) · Craquage estimé : ${dur}.`;
   });
